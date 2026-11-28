@@ -13,7 +13,7 @@ services:
       - key: MONGODB_URI
         sync: false
       - key: MONGODB_DB_NAME
-        value: todo_app
+        value: todo_app_new
       - key: JWT_SECRET
         generateValue: true
       - key: GEMINI_API_KEY
