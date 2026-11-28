@@ -35,6 +35,13 @@ const taskSchema = new mongoose.Schema(
       type: Boolean,
       default: false
     },
+    steps: {
+      type: [{
+        text: { type: String, required: true, trim: true, maxlength: 240 },
+        completed: { type: Boolean, default: false }
+      }],
+      default: []
+    },
     status: {
       type: String,
       enum: ['Pending', 'In Progress', 'Completed'],

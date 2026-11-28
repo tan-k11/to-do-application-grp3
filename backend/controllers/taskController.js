@@ -172,6 +172,16 @@ export async function updateTask(req, res) {
     updates.important = body.important;
   }
 
+  if (Object.prototype.hasOwnProperty.call(body, 'steps')) {
+    if (!Array.isArray(body.steps) || body.steps.length > 12 || body.steps.some(step =>
+      !step || typeof step.text !== 'string' || !step.text.trim() || step.text.length > 240 ||
+      typeof step.completed !== 'boolean'
+    )) {
+      return res.status(400).json({ success: false, message: 'Steps must be a list of valid checklist items' });
+    }
+    updates.steps = body.steps.map(step => ({ text: step.text.trim(), completed: step.completed }));
+  }
+
   if (hasStatus) {
     if (typeof body.status !== 'string' || !TASK_STATUSES.includes(body.status)) {
       return res.status(400).json({

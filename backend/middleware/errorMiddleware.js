@@ -17,6 +17,12 @@ export function errorHandler(error, _req, res, next) {
   }
 
   const isBadRequest = error.status === 400 || error.statusCode === 400;
+  if ([502, 503].includes(error.status)) {
+    return res.status(error.status).json({
+      success: false,
+      message: error.message || 'The service is temporarily unavailable'
+    });
+  }
   if ((error instanceof SyntaxError || error.name === 'SyntaxError') && isBadRequest) {
     return res.status(400).json({
       success: false,

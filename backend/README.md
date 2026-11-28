@@ -114,6 +114,7 @@ Open the `.env` file and add your credentials:
 ```env
 MONGODB_URI=your_mongodb_atlas_connection_string
 JWT_SECRET=paste_your_generated_secret_key
+GEMINI_API_KEY=your_google_ai_studio_api_key
 PORT=5000
 ADMIN_NAME=Admin Name
 ADMIN_EMAIL=admin@example.com
@@ -172,8 +173,12 @@ The backend server will run at:
 | PUT | `/api/tasks/:id` | Update a task |
 | PATCH | `/api/tasks/:id/complete` | Backward-compatible boolean completion update |
 | DELETE | `/api/tasks/:id` | Delete a task |
+| POST | `/api/ai/breakdown` | Generate actionable steps for a task |
+| GET | `/api/ai/weekly-summary` | Generate a seven-day productivity review |
 
 **Authentication:** All task endpoints require a valid JWT Bearer token.
+
+AI endpoints also require a valid JWT Bearer token and `GEMINI_API_KEY` on the API server. If the key is not configured, they return `503` with setup instructions. The weekly review is generated from the signed-in user's task data only. `GEMINI_MODEL` is optional and defaults to `gemini-2.5-flash`. `POST /api/ai/breakdown` accepts `{ "taskId": "..." }`, generates checklist steps from that user's saved task, and stores them on the task. Checklist completion changes are saved with `PUT /api/tasks/:id` using the `steps` field.
 
 ### Roles and Admin Account
 
